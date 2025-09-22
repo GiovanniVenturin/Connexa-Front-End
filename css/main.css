@@ -1,0 +1,8 @@
+/* base */
+
+/* === Accessible feedback boxes (dark-ready) === */
+.error-box{background:#2a0f0f;color:#ff9aa9;border:1px solid #ff4d68;padding:10px;border-radius:8px;margin-top:10px}
+.ok-box{background:#0f2a17;color:#a6ffbf;border:1px solid #3ddc84;padding:10px;border-radius:8px;margin-top:10px}
+.info-box{background:#0f1f2a;color:#92cfff;border:1px solid #2a74ff;padding:10px;border-radius:8px;margin-top:10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:9999;max-width:90vw}
+.toast .error-box,.toast .ok-box,.toast .info-box{box-shadow:0 8px 24px rgba(0,0,0,.45)}

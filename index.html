@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexa</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs/%3E%3Ccircle cx='32' cy='32' r='30' fill='%236c4bf4'/%3E%3Ccircle cx='22' cy='26' r='7' fill='%23fff'/%3E%3Ccircle cx='42' cy='38' r='7' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    // força localhost para o cookie SameSite funcionar
+    if (location.hostname === '127.0.0.1') {
+      const newUrl = location.href.replace('127.0.0.1', 'localhost');
+      location.replace(newUrl);
+    }
+  </script>
+
+  <script>window.BACKEND_URL = 'http://localhost:3000';</script>
+
+  <script>
+    window.COURSES = [
+
+      "Medicina Veterinária", "Medicina", "Enfermagem", "Odontologia", "Fisioterapia", "Farmácia", "Biomedicina",
+      "Psicologia", "Educação Física", "Nutrição", "Fonoaudiologia", "Terapia Ocupacional", "Radiologia",
+      "Administração", "Direito", "Engenharia", "Arquitetura", "Ciências Contábeis", "Economia", "Pedagogia"
+    ];
+  </script>
+</head>
+
+<body>
+  <header class="header">
+    <nav class="nav">
+      <div class="brand"><span class="dot"></span> Connexa</div>
+      <a class="btn-link" href="#/home">Início</a>
+      <a class="btn-link" href="#/groups">Explorar</a>
+      <a class="btn-link" href="#/my-groups">Meus grupos</a>
+      <a class="btn-link" href="#/calendar">Calendário</a>
+      <span class="spacer"></span>
+      <button id="themeBtn" class="theme-toggle" title="Tema">🌓</button>
+      <span id="authLinks">
+        <a class="btn-link" href="#/login">Entrar</a>
+        <a class="btn-link" href="#/register">Cadastrar</a>
+      </span>
+      <span id="userMenu" class="hidden">
+        <a class="btn-link" href="#/profile" id="userName"></a>
+        <button class="btn ghost" id="logoutBtn">Sair</button>
+      </span>
+    </nav>
+  </header>
+
+  <main id="outlet" class="container"></main>
+
+  <footer>© 2025 Connexa</footer>
+
+  <div id="chatFab" class="chat-fab hidden" title="Abrir chat">💬</div>
+  <div id="chatPanel" class="chat-panel" aria-hidden="true">
+    <div class="chat-head">
+      <strong>Chat</strong>
+      <button id="chatClose" class="btn ghost">Fechar</button>
+    </div>
+    <div class="chat-tabs">
+      <div class="tab active" data-tab="general">Geral</div>
+      <div class="tab" data-tab="group">Grupo</div>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="row" style="padding:0 12px 8px; gap:8px" id="groupPickerWrap" class="hidden">
+      <select id="groupPicker" class="input"></select>
+      <button class="btn" id="btnJoinGroup">Entrar no chat</button>
+    </div>
+    <div class="chat-compose">
+      <input id="chatInput" class="input" placeholder="Escreva...">
+      <button id="chatSend" class="btn">Enviar</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+  <script src="js/courses.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/socket.js"></script>
+
+
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/auth.js"></script>
+  <script src="js/pages/profile.js"></script>
+  <script src="js/pages/groups.js"></script>
+  <script src="js/pages/group.js"></script>
+  <script src="js/pages/my-groups.js"></script>
+  <script src="js/pages/create-group.js"></script>
+  <script src="js/pages/calendar.js"></script>
+  <script src="js/pages/invite.js"></script>
+  <script src="js/pages/reset-password.js"></script>
+  <script src="js/pages/verify.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,215 @@
+
+:root{
+  --bg: #f7f6fb;
+  --card: #ffffff;
+  --text: #1d1033;
+  --muted: #6f6791;
+  --primary: #6c4bf4;        /* roxo principal */
+  --primary-600: #5a3ee0;
+  --primary-700: #4c34c0;
+  --accent: #a78bfa;
+  --ring: rgba(108,75,244,.3);
+  --success:#15b36a;
+  --danger:#ef4444;
+  --shadow: 0 10px 24px rgba(28,16,51,.08);
+}
+[data-theme="dark"]{
+  --bg: #0f0e14;
+  --card: #171421;
+  --text: #e9e7f2;
+  --muted: #b8b2d9;
+  --primary: #8b6ef8;
+  --primary-600: #7b5af6;
+  --primary-700: #6b49ec;
+  --accent: #c4b5fd;
+  --ring: rgba(139,110,248,.35);
+  --success:#2bd98a;
+  --danger:#ff6b6b;
+  --shadow: 0 12px 28px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji','Segoe UI Emoji';
+  background: var(--bg); color: var(--text); 
+}
+a{color:var(--primary); text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1100px; margin:0 auto; padding:24px}
+.header{
+  position:sticky; top:0; backdrop-filter: blur(8px);
+  background: color-mix(in oklab, var(--bg) 85%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--card) 80%, var(--bg));
+  z-index: 40;
+}
+.nav{
+  display:flex; align-items:center; gap:14px; padding:12px 18px;
+}
+.brand{display:flex; gap:10px; align-items:center; font-weight:700; letter-spacing:.3px}
+.brand .dot{width:12px; height:12px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--accent)); box-shadow:0 0 0 6px var(--ring)}
+.nav a.btn-link{padding:8px 10px; border-radius:10px}
+.spacer{flex:1}
+.theme-toggle{border:1px solid color-mix(in oklab, var(--text) 15%, var(--bg)); background:var(--card); color:var(--text);
+  padding:8px 10px; border-radius:10px; cursor:pointer}
+.btn{
+  background: var(--primary); color:white; border:0; padding:10px 14px; border-radius:12px; cursor:pointer;
+  box-shadow: var(--shadow);
+}
+.btn:hover{background:var(--primary-600)}
+.btn.ghost{background:transparent; color:var(--primary); border:1px solid var(--primary); box-shadow:none}
+.btn.danger{background: var(--danger)}
+.btn.success{background: var(--success)}
+.grid{display:grid; gap:18px}
+.cards{display:grid; gap:18px; grid-template-columns: repeat(auto-fill,minmax(260px,1fr))}
+.card{
+  background: var(--card); border:1px solid color-mix(in oklab, var(--text) 10%, var(--bg));
+  border-radius:16px; padding:18px; box-shadow: var(--shadow);
+}
+.card h2,.card h3{margin:6px 0 12px}
+.form-grid{display:grid; gap:12px}
+.input, select, textarea{
+  width:100%; padding:11px 12px; border-radius:12px;
+  border:1px solid color-mix(in oklab, var(--text) 15%, var(--bg));
+  background: color-mix(in oklab, var(--card) 96%, var(--bg));
+  color: var(--text); outline: none;
+}
+.input:focus, select:focus, textarea:focus{border-color: var(--primary); box-shadow: 0 0 0 4px var(--ring)}
+.row{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+.badge{
+  display:inline-flex; align-items:center; gap:6px; padding:4px 8px;
+  border-radius:999px; font-size:12px; border:1px solid color-mix(in oklab, var(--text) 15%, var(--bg));
+  background: color-mix(in oklab, var(--card) 90%, var(--bg));
+}
+#outlet{min-height:calc(100dvh - 70px); padding:24px 18px}
+.hero{
+  background: radial-gradient(1000px 400px at 0% -10%, color-mix(in oklab, var(--primary) 25%, transparent), transparent),
+              radial-gradient(700px 300px at 100% 10%, color-mix(in oklab, var(--accent) 25%, transparent), transparent);
+  border-radius: 20px; padding: 28px;
+}
+.carousel{
+  position:relative; overflow:hidden; border-radius:16px; background:var(--card); border:1px solid color-mix(in oklab, var(--text) 10%, var(--bg));
+}
+.carousel .slides{display:flex; transition: transform .5s ease}
+.carousel .slide{min-width:100%; padding:24px}
+.carousel .dots{position:absolute; bottom:10px; left:0; right:0; display:flex; gap:8px; justify-content:center}
+.carousel .dots button{width:10px; height:10px; border-radius:50%; border:0; background:color-mix(in oklab, var(--primary) 30%, var(--card)); cursor:pointer}
+.carousel .dots button.active{background: var(--primary)}
+
+/* Tables & lists */
+.list .item{display:flex; justify-content:space-between; align-items:center; padding:12px 6px; border-bottom:1px dashed color-mix(in oklab, var(--text) 12%, var(--bg))}
+.list .item:last-child{border-bottom:0}
+
+/* Chat Dock (Facebook-like) */
+.chat-fab{
+  position:fixed; bottom:20px; right:20px; width:56px; height:56px; border-radius:50%;
+  background: linear-gradient(135deg,var(--primary),var(--accent)); color:white; display:flex; align-items:center; justify-content:center;
+  box-shadow: var(--shadow); cursor:pointer; z-index:50;
+}
+.chat-panel{
+  position:fixed; bottom:90px; right:20px; width:340px; max-height:65vh; display:none;
+  flex-direction:column; border-radius:16px; background:var(--card); border:1px solid color-mix(in oklab, var(--text) 15%, var(--bg));
+  box-shadow: var(--shadow); overflow:hidden; z-index:60;
+}
+.chat-panel.open{display:flex}
+.chat-head{display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-bottom:1px solid color-mix(in oklab, var(--text) 12%, var(--bg))}
+.chat-tabs{display:flex; gap:6px; padding:8px 8px 0}
+.chat-tabs .tab{flex:1; padding:8px; border-radius:10px; text-align:center; cursor:pointer; background: color-mix(in oklab, var(--card) 90%, var(--bg))}
+.chat-tabs .tab.active{background: var(--primary); color:white}
+.chat-body{padding:10px 12px; display:flex; flex-direction:column; gap:8px; min-height:200px; overflow:auto}
+.msg{padding:8px 10px; border-radius:10px; background: color-mix(in oklab, var(--card) 90%, var(--bg)); max-width:80%}
+.msg.me{background: color-mix(in oklab, var(--primary) 20%, var(--card)); align-self:flex-end}
+.chat-compose{display:flex; gap:8px; padding:10px 12px; border-top:1px solid color-mix(in oklab, var(--text) 12%, var(--bg))}
+.chat-compose input{flex:1}
+
+/* Calendar */
+.calendar{
+  background:var(--card); border:1px solid color-mix(in oklab, var(--text) 10%, var(--bg)); border-radius:16px; overflow:hidden; box-shadow:var(--shadow)
+}
+.cal-head{display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background: color-mix(in oklab, var(--primary) 8%, var(--card))}
+.cal-grid{display:grid; grid-template-columns: repeat(7, 1fr); gap:1px; background: color-mix(in oklab, var(--text) 12%, var(--bg))}
+.cal-grid > div{min-height:90px; background: var(--card); padding:8px; display:flex; flex-direction:column; gap:6px}
+.cal-day{font-size:12px; color:var(--muted)}
+.cal-today{outline:2px solid var(--primary); border-radius:8px; padding:6px}
+.cal-event{font-size:12px; padding:4px 6px; border-radius:8px; background: color-mix(in oklab, var(--primary) 18%, var(--card)); border:1px solid color-mix(in oklab, var(--primary) 40%, var(--card))}
+.empty{color:var(--muted); font-style:italic}
+
+/* Helpers */
+.hidden{display:none!important}
+.center{display:flex; align-items:center; justify-content:center}
+.right{margin-left:auto}
+.small{font-size:12px; color:var(--muted)}
+footer{padding:24px; text-align:center; color:var(--muted)}
+
+.alert{padding:12px 14px;border-radius:12px;margin-top:10px;font-weight:600;line-height:1.4;}
+.alert.ok{background:#065f46;border:1px solid #34d399;color:#ecfdf5;}
+.alert.error{background:#b91c1c!important;border:1px solid #fecaca!important;color:#fff!important;}
+.alert a{color:#fff;text-decoration:underline}
+.alert.ok a{color:#ecfdf5}
+.alert, .alert *{word-wrap:break-word;overflow-wrap:anywhere}
+.input.error{border-color:#f97316!important;box-shadow:0 0 0 2px #7c2d12 inset}
+.toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:#0b1220;border:1px solid #334155;color:#e5e7eb;border-radius:12px;padding:10px 14px;z-index:9999;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.toast.error{background:#7f1d1d;border-color:#f87171;color:#fff}
+
+/* Calendar enhanced */
+.cal-wrap{display:grid;grid-template-columns:1fr;gap:12px}
+.view-switch{display:flex;gap:8px;flex-wrap:wrap}
+.cal-month{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cal-day{border:1px solid #334155;border-radius:12px;min-height:110px;padding:8px;position:relative;background:#0b1220}
+.cal-day .d{position:absolute;top:8px;right:10px;color:#94a3b8;font-size:12px}
+.cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:6px}
+.cal-head div{color:#94a3b8;text-align:center;font-size:12px}
+.event{display:block;background:#0d2030;border:1px solid #1f3754;border-radius:10px;padding:6px 8px;margin-top:6px}
+.event time{font-size:12px;color:#93c5fd;margin-left:4px}
+.agenda{border:1px solid #334155;border-radius:12px;background:#0b1220;max-height:340px;overflow:auto}
+.slot{display:flex;gap:8px;border-bottom:1px dashed #223047;padding:6px 8px;align-items:flex-start}
+.slot time{width:56px;flex:none;color:#94a3b8;font-size:12px}
+.slot .items{flex:1}
+.badge{border:1px solid #334155;border-radius:999px;padding:2px 8px;font-size:12px;color:#cbd5e1;background:#0b1220}
+.badge.danger{border-color:#f87171;color:#fee2e2;background:#7f1d1d99}
+.btn.ghost{background:transparent;border:1px solid #334155;color:#cbd5e1}
+/* Alerts high contrast */
+.alert{padding:12px 14px;border-radius:12px;margin-top:10px;font-weight:600;line-height:1.4;}
+.alert.ok{background:#065f46;border:1px solid #34d399;color:#ecfdf5;}
+.alert.error{background:#b91c1c!important;border:1px solid #fecaca!important;color:#fff!important;}
+.alert a{color:#fff;text-decoration:underline}
+.alert.ok a{color:#ecfdf5}
+.alert, .alert *{word-wrap:break-word;overflow-wrap:anywhere}
+.input.error{border-color:#f97316!important;box-shadow:0 0 0 2px #7c2d12 inset}
+.toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:#0b1220;border:1px solid #334155;color:#e5e7eb;border-radius:12px;padding:10px 14px;z-index:9999;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.toast.error{background:#7f1d1d;border-color:#f87171;color:#fff}
+
+/* Dark high-contrast alerts and states */
+.alert{padding:12px 14px;border-radius:12px;margin-top:10px;font-weight:700;line-height:1.4;}
+.alert.ok{background:#065f46;border:1px solid #34d399;color:#ecfdf5;}
+.alert.error{background:#b91c1c!important;border:1px solid #fecaca!important;color:#fff!important;}
+.alert a{color:#fff;text-decoration:underline}
+.alert.ok a{color:#ecfdf5}
+.alert, .alert *{word-wrap:break-word;overflow-wrap:anywhere}
+/* Selected day highlight */
+.cal-day{cursor:pointer}
+.cal-day.selected{outline:2px solid #60a5fa; box-shadow: inset 0 0 0 2px #1d4ed8; border-color:#1d4ed8}
+.event .right{float:right}
+.badge.danger{border-color:#f87171;color:#fee2e2;background:#7f1d1d99}
+
+/* --- Strong dark-mode alerts --- */
+.alert{padding:12px 14px;border-radius:12px;margin-top:10px;font-weight:700;line-height:1.4; background:#0b1220; border:1px solid #334155; color:#e5e7eb;}
+.alert.ok{background:#065f46;border:1px solid #34d399;color:#ecfdf5;}
+.alert.error{background:#b91c1c!important;border:1px solid #fecaca!important;color:#fff!important;}
+.alert *{color:inherit}
+/* Selected calendar cell */
+.cal-day{cursor:pointer; position:relative}
+.cal-day.selected{outline:2px solid #60a5fa; box-shadow: inset 0 0 0 2px #1d4ed8; border-color:#1d4ed8}
+.event .right{float:right}
+.badge.danger{border-color:#f87171;color:#fee2e2;background:#7f1d1d99}
+/* Inputs on dark */
+.input{color:#e5e7eb}
+.input::placeholder{color:#94a3b8}
+
+
+/* Legibilidade modo claro (sem alterar layout) */
+:root { --bg:#ffffff; --text:#111111; --muted:#4b5563; --card:#ffffff; --border:#e5e7eb; }
+:root[data-theme="dark"] { --bg:#0b0f1a; --text:#e5e7eb; --muted:#9ca3af; --card:#0f172a; --border:#1f2937; }
+body{ background:var(--bg); color:var(--text); }
+.card{ background:var(--card); border:1px solid var(--border); }
+.muted{ color:var(--muted); }
+.input, .btn{ color:var(--text); }
